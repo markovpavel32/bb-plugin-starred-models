@@ -1,0 +1,416 @@
+/* Starred Models: native model picker enhancements.
+   Plain rules outside `@layer utilities` style elements injected into BB's
+   native model dialog, using BB's active theme CSS variables. */
+
+[data-sm-enhanced-listbox] {
+  display: flex;
+  flex-direction: column;
+}
+
+[data-sm-enhanced-listbox] > * {
+  flex-shrink: 0;
+}
+
+[data-sm-starred-section] {
+  order: -1;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 4px;
+  margin-bottom: 2px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sm-native-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 8px 5px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+
+.sm-native-count {
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+.sm-native-item {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  border-radius: var(--radius-sm, 4px);
+}
+
+.sm-native-item:hover {
+  background: var(--state-hover, var(--accent));
+  color: var(--foreground);
+}
+
+.sm-native-pick {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 4px 5px 8px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: left;
+  cursor: default;
+}
+
+.sm-native-name {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  min-width: 0;
+}
+
+.sm-native-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
+
+.sm-native-label,
+.sm-native-level,
+.sm-native-badge {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-native-quota {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.sm-native-quota[data-stale="true"] {
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+}
+
+.sm-native-badge {
+  flex: 0 1 auto;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--muted-foreground);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.sm-native-check {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--subtle-foreground, var(--muted-foreground));
+}
+
+.sm-native-check-icon {
+  width: 16px;
+  height: 16px;
+  opacity: 0;
+}
+
+.sm-native-check-icon.is-on {
+  opacity: 1;
+}
+
+.sm-native-unstar,
+.sm-native-row-star {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.sm-native-unstar {
+  margin-right: 4px;
+  color: #e0a63c;
+  opacity: 0.9;
+  transition: opacity 100ms ease, background-color 100ms ease;
+}
+
+.sm-native-unstar:hover {
+  opacity: 1;
+  background: var(--state-active, var(--accent));
+}
+
+.sm-native-row-star {
+  opacity: 0;
+  color: var(--muted-foreground);
+  transition: opacity 100ms ease, color 100ms ease;
+}
+
+button:hover .sm-native-row-star,
+button:focus-visible .sm-native-row-star,
+button[data-last-hovered] .sm-native-row-star {
+  opacity: 0.7;
+}
+
+.sm-native-row-star[data-starred="true"] {
+  opacity: 1;
+  color: #e0a63c;
+}
+
+.sm-native-row-star:hover {
+  opacity: 1 !important;
+  color: #e0a63c;
+}
+
+.sm-native-star {
+  width: 13px;
+  height: 13px;
+}
+
+.sm-native-header:has(.sm-native-add) {
+  padding: 3px 4px 2px 8px;
+}
+
+.sm-native-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding-top: 3px;
+  padding-right: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+
+[data-sm-group=""] > .sm-native-group {
+  gap: 6px;
+  padding: 5px 8px;
+}
+
+.sm-native-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 24px;
+  min-height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm, 4px);
+  background: transparent;
+  color: var(--muted-foreground);
+  font: inherit;
+  cursor: pointer;
+}
+
+.sm-native-control svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sm-native-add {
+  margin-left: auto;
+}
+
+.sm-native-toggle {
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-start;
+  gap: 5px;
+}
+
+.sm-native-toggle[aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+
+.sm-native-control:disabled {
+  cursor: default;
+}
+
+.sm-native-grip {
+  align-self: stretch;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.sm-native-grip + .sm-native-pick {
+  padding-left: 1px;
+  gap: 3px;
+}
+
+[data-sm-dragging] {
+  opacity: 0.55;
+}
+
+[data-sm-dragging] .sm-native-grip {
+  cursor: grabbing;
+}
+
+[data-sm-drop] {
+  position: relative;
+}
+
+[data-sm-drop]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 5px;
+  top: 0;
+  height: 2px;
+  background: var(--ring, var(--foreground));
+  pointer-events: none;
+}
+
+[data-sm-drop="after"]::after {
+  top: auto;
+  bottom: 0;
+}
+
+.sm-native-actions {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 4px;
+  width: min(244px, 100vw - 12px);
+  max-height: min(360px, 100dvh - 12px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: var(--radius-md, 6px);
+  background: var(--popover, var(--background));
+  color: var(--popover-foreground, var(--foreground));
+  box-shadow: 0 4px 18px rgb(0 0 0 / 22%);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: left;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.sm-native-actions > :is(button, label) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 5px 8px;
+  border: none;
+  border-radius: var(--radius-sm, 4px);
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: transparent;
+  cursor: pointer;
+}
+
+.sm-native-control:enabled:hover,
+.sm-native-more[aria-expanded="true"],
+.sm-native-actions > button:hover {
+  color: var(--foreground);
+  background: var(--state-active, var(--accent));
+}
+
+.sm-native-section :is(button, select, input):focus-visible {
+  outline: 1px solid var(--ring, var(--foreground));
+  outline-offset: -1px;
+}
+
+.sm-native-details,
+.sm-native-error {
+  padding: 6px 8px;
+  white-space: pre-line;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+
+.sm-native-details {
+  margin-top: 4px;
+  border-top: 1px solid var(--border);
+}
+
+:is(.sm-native-header, .sm-native-group, .sm-native-item):has(> .sm-native-editor) > :not(.sm-native-editor) {
+  display: none;
+}
+
+.sm-native-editor {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+  padding: 2px 4px;
+  font-size: 12px;
+}
+
+.sm-native-editor input,
+.sm-native-actions select {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm, 4px);
+  color: var(--foreground);
+  background: var(--background);
+  font: inherit;
+}
+
+.sm-native-save:disabled {
+  opacity: 0.5;
+}
+
+@media (pointer: coarse) {
+  .sm-native-pick {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .sm-native-row-star {
+    opacity: 0.6;
+    width: 24px;
+    height: 24px;
+  }
+
+  .sm-native-unstar,
+  .sm-native-control:not(.sm-native-toggle) {
+    width: 32px;
+    min-height: 38px;
+  }
+
+  .sm-native-toggle,
+  .sm-native-actions > :is(button, label) {
+    min-height: 38px;
+  }
+
+  .sm-native-editor input,
+  .sm-native-actions select {
+    font-size: 16px;
+  }
+}
