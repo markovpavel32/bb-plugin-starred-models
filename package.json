@@ -2,9 +2,22 @@
   "name": "bb-plugin-pavel-starred-models",
   "author": "Pavel Markov",
   "repository": "github:markovpavel32/bb-plugin-starred-models",
-  "bbMarketplace": { "category": "agents-and-providers" },
-  "keywords": ["models", "favorites", "reasoning", "composer"],
-  "version": "2.0.0",
+  "bbMarketplace": {
+    "category": "agents-and-providers",
+    "screenshots": [
+      "./screenshots/favorites.jpg"
+    ]
+  },
+  "keywords": [
+    "bb-plugin",
+    "favorites",
+    "model-picker",
+    "reasoning",
+    "aliases",
+    "groups",
+    "quotas"
+  ],
+  "version": "2.0.1",
   "private": true,
   "type": "module",
   "engines": {
@@ -13,9 +26,9 @@
   },
   "bb": {
     "name": "Starred Models by Pavel",
-    "description": "Organize favorite models in the BB picker with drag and drop, groups, aliases, remembered reasoning levels and optional quota indicators.",
+    "description": "Star models, group them by task and save reasoning levels.",
     "branding": {
-      "icon": "Star"
+      "icon": "./icon.svg"
     },
     "server": "./server.ts",
     "app": "./app.tsx"
